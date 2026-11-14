@@ -1,0 +1,51 @@
+﻿row,publisher,source_file,answerable,question,split,in_pilot
+0,AWS,ec2_connectivity.pdf,True,How can I troubleshoot an SSH connection timeout when connecting to an Amazon EC2 Linux instance?,dev,True
+1,AWS,ec2_connectivity.pdf,True,What default SSH username should I use for an Ubuntu EC2 instance?,dev,True
+2,AWS,ec2_connectivity.pdf,True,What should I check before troubleshooting an EC2 instance connection?,dev,False
+3,AWS,ec2_connectivity.pdf,True,How can I investigate an EC2 instance that is experiencing high CPU load and connection problems?,dev,True
+4,AWS,ec2_failed_status_checks.pdf,True,Where can I view the individual system and instance status-check results for an impaired EC2 instance?,heldout,False
+5,AWS,ec2_failed_status_checks.pdf,True,What should I collect if an EC2 Linux instance fails a status check and its applications are not running as expected?,heldout,False
+6,AWS,ec2_status_checks.pdf,True,What five types of status checks are described for Amazon EC2 instances?,dev,True
+7,AWS,ec2_status_checks.pdf,True,"What does an EC2 application status check monitor, and is it enabled by default?",heldout,False
+8,AWS,ec2_monitoring.pdf,True,What does the CloudWatch agent collect from EC2 instances and on-premises servers?,heldout,False
+9,Cisco,wireless_lan_connectivity.pdf,True,Why should adjacent Cisco wireless access points use non-overlapping channels?,dev,True
+10,Cisco,wireless_lan_connectivity.pdf,True,What should be checked if wireless clients cannot authenticate after upgrading Cisco IOS on an access point?,dev,False
+11,Cisco,wireless_lan_connectivity.pdf,True,What can cause poor wireless throughput when multiple access points are deployed close to each other?,dev,True
+12,Cisco,tcp_ip_troubleshooting.pdf,True,Which two utilities does the Cisco TCP/IP troubleshooting guide identify for investigating IP connectivity problems?,heldout,False
+13,Cisco,tcp_ip_troubleshooting.pdf,True,What IP configuration details should be checked when troubleshooting local connectivity on a host?,heldout,False
+14,Cisco,tcp_ip_troubleshooting.pdf,True,What should be investigated when a device can reach an IP address but has trouble reaching a destination by name?,heldout,False
+15,Cisco,lan_switching_troubleshooting.pdf,True,What should be consistent across ports that are grouped into a Cisco EtherChannel?,dev,True
+16,Cisco,lan_switching_troubleshooting.pdf,True,Why does the Cisco LAN switching guide recommend checking port capabilities before configuring EtherChannel?,heldout,False
+17,Cisco,lan_switching_troubleshooting.pdf,True,Which protocol does the Cisco LAN switching guide describe as a preferred way to negotiate EtherChannel automatically?,dev,True
+18,Google Workspace,workspace_admin_troubleshooting.pdf,True,What should an administrator investigate when Gmail messages are missing from a user's web interface?,heldout,False
+19,Google Workspace,workspace_admin_troubleshooting.pdf,True,Can aspmx.l.google.com be used to send email to external recipients from a printer or application?,heldout,False
+20,Google Workspace,gmail_smtp_errors.pdf,True,What does Gmail SMTP error 452 4.2.2 indicate?,dev,True
+21,Google Workspace,email_routing_delivery.pdf,True,What is the purpose of default routing in Google Workspace?,dev,False
+22,Google Workspace,email_routing_delivery.pdf,True,What can an administrator configure with Google Workspace routing settings?,dev,True
+23,Google Workspace,imap_pop_smtp_configuration.pdf,True,"Which authentication mechanism do Gmail's IMAP, POP, and SMTP services support for third-party clients and apps?",heldout,False
+24,Google Workspace,imap_pop_smtp_configuration.pdf,True,"Which server is used by Gmail clients to send outgoing mail, according to the IMAP, POP, and SMTP configuration guide?",dev,True
+25,Google Workspace,smtp_relay_errors.pdf,True,What does the Google Workspace SMTP relay error 'Mail relay denied' indicate?,dev,True
+26,Google Workspace,gmail_smtp_troubleshooting.pdf,True,What do the gsmtp and gcdp identifiers appended to Gmail SMTP errors represent?,heldout,False
+27,Microsoft,wifi_troubleshooting.pdf,True,What should I do if a Windows 11 computer cannot connect to Wi-Fi?,heldout,False
+28,Microsoft,ethernet_troubleshooting.pdf,True,What should I check if a Windows PC cannot connect through Ethernet?,dev,False
+29,Microsoft,ethernet_troubleshooting.pdf,True,Which commands does Microsoft recommend for resetting network settings and refreshing DNS on Windows?,dev,True
+30,Microsoft,printer_troubleshooting.pdf,True,What should be checked first when Windows does not recognize a USB-connected printer?,heldout,False
+31,Microsoft,printer_troubleshooting.pdf,True,Which Windows service can be restarted when a printer is not recognized?,dev,True
+32,Microsoft,network_troubleshooting.pdf,True,How can a user run the Windows network and internet troubleshooter from the Get Help app?,dev,True
+33,Microsoft,network_troubleshooting.pdf,True,How can a user run the Windows printer troubleshooter from the Get Help app?,dev,True
+34,Microsoft,wifi_troubleshooting.pdf,True,What should be checked if a Windows Wi-Fi connection is weak or unstable?,heldout,False
+35,Microsoft,ethernet_troubleshooting.pdf,True,What should be checked if a Windows Ethernet connection has no internet access even though the cable is connected?,heldout,False
+36,Ubuntu,netplan_configuration.pdf,True,How do I configure a static IP address on an Ubuntu Server using Netplan?,dev,True
+37,Ubuntu,netplan_configuration.pdf,True,How can I check the network interfaces and IP addresses configured on Ubuntu Server?,dev,True
+38,Ubuntu,netplan_configuration.pdf,True,How does Ubuntu Netplan handle DNS client configuration?,heldout,False
+39,Ubuntu,dns_configuration.pdf,True,Which package does the Ubuntu DNS guide instruct administrators to install to run a BIND name server?,dev,False
+40,Ubuntu,dns_configuration.pdf,True,Which utility does the Ubuntu DNS guide recommend for validating a DNS zone file before making it live?,heldout,False
+41,Ubuntu,firewall_configuration.pdf,True,What is the default firewall configuration tool described in the Ubuntu Server firewall guide?,dev,True
+42,Ubuntu,openssh_configuration.pdf,True,Which file can be edited to configure the default behavior of the OpenSSH server on Ubuntu?,dev,True
+43,Ubuntu,ubuntu_networking.pdf,True,"Which network configuration system does Ubuntu Server use, according to the Ubuntu networking overview?",heldout,False
+44,Ubuntu,ubuntu_installation.pdf,True,Which storage option does the Ubuntu Server installation guide describe selecting during a basic installation?,heldout,False
+45,Out of scope,,False,What is the annual leave entitlement for employees of TechNova Solutions?,heldout,False
+46,Out of scope,,False,What is the monthly cafeteria allowance provided to TechNova Solutions employees?,heldout,False
+47,Out of scope,,False,What is the official employee salary structure at TechNova Solutions?,heldout,False
+48,Out of scope,,False,What is the internal escalation SLA for a priority-one helpdesk incident at TechNova Solutions?,dev,False
+49,Out of scope,,False,Which laptop models are approved for employee purchase reimbursement at TechNova Solutions?,dev,False
