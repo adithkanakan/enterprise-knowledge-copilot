@@ -78,24 +78,26 @@ enterprise-knowledge-copilot/
 Enterprise Knowledge Copilot follows a Retrieval-Augmented Generation (RAG) architecture to retrieve relevant enterprise documentation and generate evidence-grounded IT support responses.
 
 ```mermaid
+
 flowchart TB
-    subgraph INGEST["DOCUMENT INGESTION & INDEXING"]
+
+    subgraph INGEST["DOCUMENT INGESTION AND INDEXING"]
         A["30 Enterprise PDF Documents"]
         B["PDF Text Extraction"]
         C["Metadata Extraction"]
-        D["Recursive Text Chunking<br/>800 characters · 150 overlap"]
-        E["MiniLM Embeddings<br/>all-MiniLM-L6-v2"]
-        F[("FAISS Vector Index<br/>1,085 vectors · 384 dimensions")]
+        D["Recursive Text Chunking<br>800 characters, 150 overlap"]
+        E["MiniLM Embeddings<br>all-MiniLM-L6-v2"]
+        F["FAISS Vector Index<br>1085 vectors, 384 dimensions"]
 
         A --> B --> C --> D --> E --> F
     end
 
-    subgraph RETRIEVAL["QUERY & RETRIEVAL"]
+    subgraph RETRIEVAL["QUERY AND RETRIEVAL"]
         G["User Question"]
         H["Streamlit Interface"]
         I["Query Embedding"]
-        J["FAISS MMR Retrieval<br/>K=4 · fetch_k=12"]
-        K["Retrieved Context<br/>+ Source Metadata"]
+        J["FAISS MMR Retrieval<br>K = 4, fetch_k = 12"]
+        K["Retrieved Context and Source Metadata"]
 
         G --> H --> I --> J --> K
     end
@@ -103,14 +105,14 @@ flowchart TB
     subgraph GENERATION["ANSWER GENERATION"]
         L["Prompt Construction"]
         M["Google Gemini LLM"]
-        N["Evidence-Based Answer<br/>with Source References"]
+        N["Evidence-Based Answer<br>with Source References"]
 
         K --> L --> M --> N
     end
 
     subgraph LOGGING["INTERACTION LOGGING"]
-        O[("JSON Interaction History")]
-        P["Question · Answer · Context<br/>Timestamp · Latency"]
+        O["JSON Interaction History"]
+        P["Question, Answer, Context<br>Timestamp and Latency"]
 
         O --> P
     end
@@ -119,15 +121,6 @@ flowchart TB
     H --> O
     N --> O
 
-    classDef ingestion fill:#24445f,color:#fff,stroke:#4b86b5
-    classDef retrieval fill:#514025,color:#fff,stroke:#b28a45
-    classDef generation fill:#244b3e,color:#fff,stroke:#5baf8a
-    classDef storage fill:#42345e,color:#fff,stroke:#9475c7
-
-    class A,B,C,D,E ingestion
-    class G,H,I,J,K retrieval
-    class L,M,N generation
-    class F,O,P storage
 ```
 
 ## Current Implementation Status
