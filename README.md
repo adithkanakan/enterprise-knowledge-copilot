@@ -73,6 +73,63 @@ enterprise-knowledge-copilot/
 8. **Abstention:** The assistant avoids inventing answers when the available evidence is insufficient.
 9. **Logging:** Each interaction and its retrieval information are recorded in a JSON log.
 
+## System Architecture
+
+Enterprise Knowledge Copilot follows a Retrieval-Augmented Generation (RAG) architecture to retrieve relevant enterprise documentation and generate evidence-grounded IT support responses.
+
+```mermaid
+flowchart TB
+    subgraph INGEST["DOCUMENT INGESTION & INDEXING"]
+        A["30 Enterprise PDF Documents"]
+        B["PDF Text Extraction"]
+        C["Metadata Extraction"]
+        D["Recursive Text Chunking<br/>800 characters · 150 overlap"]
+        E["MiniLM Embeddings<br/>all-MiniLM-L6-v2"]
+        F[("FAISS Vector Index<br/>1,085 vectors · 384 dimensions")]
+
+        A --> B --> C --> D --> E --> F
+    end
+
+    subgraph RETRIEVAL["QUERY & RETRIEVAL"]
+        G["User Question"]
+        H["Streamlit Interface"]
+        I["Query Embedding"]
+        J["FAISS MMR Retrieval<br/>K=4 · fetch_k=12"]
+        K["Retrieved Context<br/>+ Source Metadata"]
+
+        G --> H --> I --> J --> K
+    end
+
+    subgraph GENERATION["ANSWER GENERATION"]
+        L["Prompt Construction"]
+        M["Google Gemini LLM"]
+        N["Evidence-Based Answer<br/>with Source References"]
+
+        K --> L --> M --> N
+    end
+
+    subgraph LOGGING["INTERACTION LOGGING"]
+        O[("JSON Interaction History")]
+        P["Question · Answer · Context<br/>Timestamp · Latency"]
+
+        O --> P
+    end
+
+    F --> J
+    H --> O
+    N --> O
+
+    classDef ingestion fill:#24445f,color:#fff,stroke:#4b86b5
+    classDef retrieval fill:#514025,color:#fff,stroke:#b28a45
+    classDef generation fill:#244b3e,color:#fff,stroke:#5baf8a
+    classDef storage fill:#42345e,color:#fff,stroke:#9475c7
+
+    class A,B,C,D,E ingestion
+    class G,H,I,J,K retrieval
+    class L,M,N generation
+    class F,O,P storage
+```
+
 ## Current Implementation Status
 
 ### Application testing
