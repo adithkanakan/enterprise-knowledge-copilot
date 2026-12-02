@@ -40,3 +40,31 @@ data/processed/
 *.log
 .DS_Store
 Thumbs.db
+# Streamlit secrets
+.streamlit/secrets.toml
+
+# Test cache
+.pytest_cache/
+# Evaluation datasets, scripts and generated reports
+/evaluation/
+
+# Local diagnostic scripts
+/check_gold_sources.py
+/inspect_gold_coverage.py
+/test_chunk_fingerprint.py
+/test_failure_report.py
+/test_invalid_chunk.py
+/test_isolated_index_build.py
+/test_pinned_index.py
+/test_prebuild_validation.py
+/test_retrieval_readonly.py
+
+# Historical and local-only project files
+/PROJECT_PROGRESS.md
+/RULES.md
+/docs/archive/
+/scripts/archive/
+/notebooks/
+/rerun_ragas_only.py
+/run_final_evaluation.py
+/run_five_question_diagnostic.py
