@@ -7,7 +7,25 @@ from langchain_huggingface import HuggingFaceEmbeddings
 from langchain_community.vectorstores import FAISS
 from langchain_core.documents import Document
 
-from src.config import EMBEDDING_MODEL, FAISS_INDEX_DIR
+from src.config import (
+    EMBEDDING_MODEL,
+    EMBEDDING_MODEL_REVISION,
+    FAISS_INDEX_DIR,
+)
+
+
+def _create_embeddings() -> HuggingFaceEmbeddings:
+    """
+    Initialize the configured Hugging Face embedding model
+    using an immutable model revision.
+    """
+
+    return HuggingFaceEmbeddings(
+        model_name=EMBEDDING_MODEL,
+        model_kwargs={
+            "revision": EMBEDDING_MODEL_REVISION,
+        },
+    )
 
 
 def create_vector_store(
@@ -24,9 +42,7 @@ def create_vector_store(
             "Cannot create a vector store from an empty chunk list."
         )
 
-    embeddings = HuggingFaceEmbeddings(
-        model_name=EMBEDDING_MODEL
-    )
+    embeddings = _create_embeddings()
 
     vector_store = FAISS.from_documents(
         documents=chunks,
@@ -55,9 +71,7 @@ def load_vector_store(
             f"FAISS index directory does not exist: {index_path}"
         )
 
-    embeddings = HuggingFaceEmbeddings(
-        model_name=EMBEDDING_MODEL
-    )
+    embeddings = _create_embeddings()
 
     vector_store = FAISS.load_local(
         str(index_path),

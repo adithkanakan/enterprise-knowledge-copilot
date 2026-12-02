@@ -30,6 +30,11 @@ EMBEDDING_MODEL = os.getenv(
     "sentence-transformers/all-MiniLM-L6-v2",
 )
 
+# Immutable Hugging Face model revision.
+EMBEDDING_MODEL_REVISION = (
+    "1110a243fdf4706b3f48f1d95db1a4f5529b4d41"
+)
+
 
 # --------------------------------------------------
 # Document directories
@@ -44,7 +49,7 @@ PROCESSED_DATA_DIR = "data/processed"
 # Vector database configuration
 # --------------------------------------------------
 
-FAISS_INDEX_DIR = "indexes/faiss_index"
+FAISS_INDEX_DIR = "indexes/faiss_index_v3"
 
 
 # --------------------------------------------------
